@@ -1,0 +1,167 @@
+{
+  "tenantSettings": {
+    "developerSettings": {
+      "embedContent": {
+        "enabled": true,
+        "tenantSettingName": "EmbedContent"
+      },
+      "allowServicePrincipalsUseReadAdminAPIs": {
+        "enabled": true,
+        "tenantSettingName": "AllowServicePrincipalsUseReadAdminAPIs"
+      },
+      "allowServicePrincipalsCreateUpdateApps": {
+        "enabled": true,
+        "tenantSettingName": "AllowServicePrincipalsCreateUpdateApps"
+      }
+    },
+    "adminApiSettings": {
+      "serviceAccountsUseReadAdminAPIs": {
+        "enabled": true,
+        "tenantSettingName": "ServiceAccountsUseReadAdminAPIs"
+      }
+    },
+    "exportAndSharingSettings": {
+      "exportReport": {
+        "enabled": true,
+        "tenantSettingName": "ExportReport"
+      },
+      "exportToCsv": {
+        "enabled": true,
+        "tenantSettingName": "ExportToCsv"
+      },
+      "exportToExcel": {
+        "enabled": true,
+        "tenantSettingName": "ExportToExcel"
+      },
+      "exportToPowerPoint": {
+        "enabled": true,
+        "tenantSettingName": "ExportToPowerPoint"
+      },
+      "exportToPdf": {
+        "enabled": true,
+        "tenantSettingName": "ExportToPdf"
+      },
+      "exportToMHTML": {
+        "enabled": true,
+        "tenantSettingName": "ExportToMHTML"
+      },
+      "exportToWord": {
+        "enabled": true,
+        "tenantSettingName": "ExportToWord"
+      },
+      "exportToXML": {
+        "enabled": true,
+        "tenantSettingName": "ExportToXML"
+      },
+      "shareToTeams": {
+        "enabled": true,
+        "tenantSettingName": "ShareToTeams"
+      },
+      "emailSubscription": {
+        "enabled": true,
+        "tenantSettingName": "EmailSubscription"
+      }
+    },
+    "integrationSettings": {
+      "azureADSSOForGateway": {
+        "enabled": true,
+        "tenantSettingName": "AzureADSSOForGateway"
+      },
+      "analyzeInExcel": {
+        "enabled": true,
+        "tenantSettingName": "AnalyzeInExcel"
+      },
+      "datasetExecuteQueries": {
+        "enabled": true,
+        "tenantSettingName": "DatasetExecuteQueries"
+      },
+      "xmlaEndpointsPublicPreview": {
+        "enabled": true,
+        "tenantSettingName": "XmlaEndpointsPublicPreview"
+      }
+    },
+    "workspaceSettings": {
+      "createWorkspaces": {
+        "enabled": true,
+        "tenantSettingName": "CreateWorkspaces"
+      },
+      "blockResourceKeyAuthentication": {
+        "enabled": false,
+        "tenantSettingName": "BlockResourceKeyAuthentication"
+      }
+    },
+    "informationProtectionSettings": {
+      "allowEndUsersToApplySensitivityLabels": {
+        "enabled": true,
+        "tenantSettingName": "AllowEndUsersToApplySensitivityLabels"
+      },
+      "enableAuditingOnTenant": {
+        "enabled": true,
+        "tenantSettingName": "EnableAuditingOnTenant"
+      }
+    },
+    "helpAndSupportSettings": {
+      "publishGetHelpInfo": {
+        "enabled": true,
+        "tenantSettingName": "PublishGetHelpInfo",
+        "helpLinkURL": "https://nexorasim.powersbiportal.com/help",
+        "supportLinkURL": "https://nexorasim.powersbiportal.com/support",
+        "communityLinkURL": "https://nexorasim.powersbiportal.com/community"
+      }
+    },
+    "fabricAndPowerPlatformSettings": {
+      "fabricAddInIntegration": {
+        "enabled": true,
+        "tenantSettingName": "FabricAddInIntegration"
+      },
+      "powerPlatformSolutionsIntegration": {
+        "enabled": true,
+        "tenantSettingName": "PowerPlatformSolutionsIntegration"
+      },
+      "fabricFeedback": {
+        "enabled": true,
+        "tenantSettingName": "FabricFeedback"
+      }
+    },
+    "copilotAndAISettings": {
+      "fabricCopilot": {
+        "enabled": true,
+        "tenantSettingName": "FabricCopilot"
+      },
+      "copilotDiscoverability": {
+        "enabled": true,
+        "tenantSettingName": "CopilotDiscoverability"
+      }
+    },
+    "auditAndUsageSettings": {
+      "usageMetrics": {
+        "enabled": true,
+        "tenantSettingName": "UsageMetrics"
+      },
+      "perUserDataAccessRequestsForDatasets": {
+        "enabled": true,
+        "tenantSettingName": "PerUserDataAccessRequestsForDatasets"
+      }
+    },
+    "dashboardSettings": {
+      "webContentOnDashboardTiles": {
+        "enabled": true,
+        "tenantSettingName": "WebContentOnDashboardTiles"
+      }
+    },
+    "contentPackAndAppSettings": {
+      "publishContentPacks": {
+        "enabled": true,
+        "tenantSettingName": "PublishContentPacks"
+      },
+      "installNonvalidatedTemplateApps": {
+        "enabled": true,
+        "tenantSettingName": "InstallNonvalidatedTemplateApps"
+      },
+      "pushAppToEndUsers": {
+        "enabled": true,
+        "tenantSettingName": "PushAppToEndUsers"
+      }
+    }
+  }
+}

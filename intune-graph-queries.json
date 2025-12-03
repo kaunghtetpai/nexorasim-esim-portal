@@ -1,0 +1,151 @@
+{
+  "intuneGraphQueries": {
+    "esimCapableDevices": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceManagement/managedDevices",
+      "filter": "(operatingSystem eq 'Windows' or operatingSystem eq 'Android' or operatingSystem eq 'iOS') and (cellularTechnology ne null)",
+      "select": "id,deviceName,serialNumber,imei,operatingSystem,osVersion,managementType,complianceState,lastSyncDateTime,userPrincipalName,userId,enrolledDateTime,manufacturer,model,phoneNumber,subscriberCarrier,cellularTechnology,iccid,udid,notes",
+      "expand": "deviceConfigurationStates,deviceCompliancePolicyStates",
+      "description": "Retrieve all eSIM-capable devices from Intune"
+    },
+    "cellularPolicies": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceManagement/deviceConfigurations",
+      "filter": "@odata.type eq 'microsoft.graph.windows10GeneralConfiguration' and cellularData ne null",
+      "select": "id,displayName,description,createdDateTime,lastModifiedDateTime,version,cellularData,cellularBlockDataWhenRoaming,cellularBlockVpn,cellularBlockVpnWhenRoaming",
+      "expand": "assignments",
+      "description": "Retrieve cellular/eSIM configuration policies"
+    },
+    "deviceComplianceStatus": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceManagement/managedDevices/{deviceId}/deviceCompliancePolicyStates",
+      "select": "id,displayName,version,platformType,state,settingStates",
+      "description": "Get compliance status for specific device"
+    },
+    "deviceConfigurationStatus": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceManagement/managedDevices/{deviceId}/deviceConfigurationStates",
+      "select": "id,displayName,version,platformType,state,settingStates",
+      "description": "Get configuration status for specific device"
+    },
+    "policyAssignments": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceManagement/deviceConfigurations/{policyId}/assignments",
+      "select": "id,target,intent",
+      "expand": "target",
+      "description": "Get policy assignments for specific configuration"
+    },
+    "auditEvents": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceManagement/auditEvents",
+      "filter": "activityType eq 'Update' and category eq 'Device' and activityDateTime ge {startDate}",
+      "select": "id,displayName,componentName,actor,activity,activityDateTime,activityType,activityOperationType,activityResult,correlationId,category,resources",
+      "orderby": "activityDateTime desc",
+      "description": "Retrieve audit events for device management activities"
+    },
+    "enrollmentProfiles": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceManagement/depOnboardingSettings",
+      "select": "id,appleIdentifier,tokenName,tokenType,enrollmentProfiles",
+      "expand": "enrollmentProfiles",
+      "description": "Get device enrollment profiles for iOS/iPadOS"
+    },
+    "androidManagedAppProtections": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceAppManagement/androidManagedAppProtections",
+      "select": "id,displayName,description,createdDateTime,lastModifiedDateTime,version,periodOfflineBeforeAccessCheck,periodOnlineBeforeAccessCheck,allowedInboundDataTransferSources,allowedOutboundDataTransferDestinations,organizationalCredentialsRequired,allowedOutboundClipboardSharingLevel,dataBackupBlocked,deviceComplianceRequired,managedBrowserToOpenLinksRequired,saveAsBlocked,periodOfflineBeforeWipeIsEnforced,periodOnlineBeforeAccessCheck,pinRequired,maximumPinRetries,simplePinBlocked,minimumPinLength,pinCharacterSet,periodBeforePinReset,allowedDataStorageLocations,contactSyncBlocked,printBlocked,fingerprintBlocked,disableAppPinIfDevicePinIsSet",
+      "expand": "assignments,apps",
+      "description": "Get Android app protection policies"
+    },
+    "iosManagedAppProtections": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceAppManagement/iosManagedAppProtections",
+      "select": "id,displayName,description,createdDateTime,lastModifiedDateTime,version,periodOfflineBeforeAccessCheck,periodOnlineBeforeAccessCheck,allowedInboundDataTransferSources,allowedOutboundDataTransferDestinations,organizationalCredentialsRequired,allowedOutboundClipboardSharingLevel,dataBackupBlocked,deviceComplianceRequired,managedBrowserToOpenLinksRequired,saveAsBlocked,periodOfflineBeforeWipeIsEnforced,periodOnlineBeforeAccessCheck,pinRequired,maximumPinRetries,simplePinBlocked,minimumPinLength,pinCharacterSet,periodBeforePinReset,allowedDataStorageLocations,contactSyncBlocked,printBlocked,fingerprintBlocked,disableAppPinIfDevicePinIsSet,faceIdBlocked,appDataEncryptionType",
+      "expand": "assignments,apps",
+      "description": "Get iOS app protection policies"
+    },
+    "deviceCategories": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceManagement/deviceCategories",
+      "select": "id,displayName,description",
+      "description": "Get device categories for organization"
+    },
+    "deviceEnrollmentConfigurations": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceManagement/deviceEnrollmentConfigurations",
+      "select": "id,displayName,description,deviceEnrollmentConfigurationType,createdDateTime,lastModifiedDateTime,version,priority",
+      "expand": "assignments",
+      "description": "Get device enrollment configurations"
+    },
+    "windowsAutopilotDeviceIdentities": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceManagement/windowsAutopilotDeviceIdentities",
+      "select": "id,deploymentProfileAssignmentStatus,deploymentProfileAssignmentDetailedStatus,deploymentProfileAssignedDateTime,orderIdentifier,groupTag,purchaseOrderIdentifier,serialNumber,productKey,manufacturer,model,enrollmentState,lastContactedDateTime,addressableUserName,userPrincipalName,resourceName,skuNumber,systemFamily,azureActiveDirectoryDeviceId,managedDeviceId,displayName",
+      "description": "Get Windows Autopilot device identities"
+    },
+    "deviceHealthScripts": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceManagement/deviceHealthScripts",
+      "select": "id,displayName,description,scriptContent,createdDateTime,lastModifiedDateTime,runAsAccount,enforceSignatureCheck,fileName,roleScopeTagIds",
+      "expand": "assignments,runSummary,deviceRunStates",
+      "description": "Get device health scripts (Proactive Remediations)"
+    }
+  },
+  "dataWarehouseQueries": {
+    "deviceInventory": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceManagement/reports/getDeviceInventoryReport",
+      "reportName": "DeviceInventory",
+      "format": "json",
+      "select": "DeviceId,DeviceName,SerialNumber,IMEI,OperatingSystem,OSVersion,ManagementType,ComplianceState,LastSyncDateTime,UserPrincipalName,EnrolledDateTime,Manufacturer,Model,PhoneNumber,SubscriberCarrier,CellularTechnology,ICCID,UDID",
+      "filter": "OperatingSystem in ('Windows','Android','iOS') and CellularTechnology is not null",
+      "description": "Device inventory report with eSIM-capable devices"
+    },
+    "complianceReport": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceManagement/reports/getCompliancePolicyNonComplianceReport",
+      "reportName": "CompliancePolicyNonCompliance",
+      "format": "json",
+      "select": "DeviceId,DeviceName,UserPrincipalName,ComplianceState,LastEvaluatedDateTime,PolicyName,PolicyId,SettingName,ErrorCode",
+      "description": "Compliance policy non-compliance report"
+    },
+    "configurationReport": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceManagement/reports/getDeviceConfigurationPolicyStatusSummary",
+      "reportName": "DeviceConfigurationPolicyStatusSummary",
+      "format": "json",
+      "select": "PolicyId,PolicyName,PolicyType,SuccessCount,ErrorCount,ConflictCount,NotApplicableCount,PendingCount",
+      "description": "Device configuration policy status summary"
+    },
+    "appInstallationReport": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceManagement/reports/getDeviceInstallStatusReport",
+      "reportName": "DeviceInstallStatus",
+      "format": "json",
+      "select": "DeviceId,DeviceName,UserPrincipalName,ApplicationName,ApplicationVersion,InstallState,InstallStateDetail,LastModifiedDateTime",
+      "filter": "ApplicationName eq 'Microsoft Power BI'",
+      "description": "Power BI app installation status on managed devices"
+    }
+  },
+  "bulkOperations": {
+    "assignPolicyToDevices": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceManagement/deviceConfigurations/{policyId}/assign",
+      "method": "POST",
+      "body": {
+        "assignments": [
+          {
+            "@odata.type": "#microsoft.graph.deviceConfigurationAssignment",
+            "target": {
+              "@odata.type": "#microsoft.graph.deviceAndAppManagementAssignmentTarget"
+            }
+          }
+        ]
+      },
+      "description": "Assign configuration policy to devices or groups"
+    },
+    "syncDevice": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceManagement/managedDevices/{deviceId}/syncDevice",
+      "method": "POST",
+      "description": "Trigger device sync with Intune"
+    },
+    "retireDevice": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceManagement/managedDevices/{deviceId}/retire",
+      "method": "POST",
+      "description": "Retire device from management"
+    },
+    "wipeDevice": {
+      "endpoint": "https://graph.microsoft.com/v1.0/deviceManagement/managedDevices/{deviceId}/wipe",
+      "method": "POST",
+      "body": {
+        "keepEnrollmentData": false,
+        "keepUserData": false,
+        "macOsUnlockCode": "",
+        "persistEsimDataPlan": true
+      },
+      "description": "Wipe device while preserving eSIM data plan"
+    }
+  }
+}

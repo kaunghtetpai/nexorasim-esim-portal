@@ -1,0 +1,393 @@
+{
+  "version": "1.0",
+  "powerBITemplate": {
+    "name": "Enterprise eSIM Management Dashboard",
+    "description": "Comprehensive eSIM profile management dashboard integrated with Microsoft Intune",
+    "author": "Nexorasim",
+    "version": "2025.1.0",
+    "reports": [
+      {
+        "name": "eSIM Summary Dashboard",
+        "description": "Executive summary of eSIM deployment and status",
+        "pages": [
+          {
+            "name": "Executive Summary",
+            "visuals": [
+              {
+                "type": "card",
+                "title": "Total eSIM Devices",
+                "measure": "COUNT(Devices[DeviceId])",
+                "filter": "Devices[CellularTechnology] <> BLANK()"
+              },
+              {
+                "type": "card",
+                "title": "Active Profiles",
+                "measure": "CALCULATE(COUNT(ESIMProfiles[ProfileId]), ESIMProfiles[Status] = \"Active\")"
+              },
+              {
+                "type": "card",
+                "title": "Compliance Rate",
+                "measure": "DIVIDE(CALCULATE(COUNT(Devices[DeviceId]), Devices[ComplianceState] = \"Compliant\"), COUNT(Devices[DeviceId]))"
+              },
+              {
+                "type": "donut",
+                "title": "Devices by Platform",
+                "axis": "Devices[OperatingSystem]",
+                "values": "COUNT(Devices[DeviceId])"
+              },
+              {
+                "type": "column",
+                "title": "eSIM Activation Trend",
+                "axis": "ESIMProfiles[ActivatedDate]",
+                "values": "COUNT(ESIMProfiles[ProfileId])"
+              },
+              {
+                "type": "map",
+                "title": "Global Device Distribution",
+                "location": "Devices[Country]",
+                "size": "COUNT(Devices[DeviceId])"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Device Information",
+        "description": "Detailed device inventory and status",
+        "pages": [
+          {
+            "name": "Device Inventory",
+            "visuals": [
+              {
+                "type": "table",
+                "title": "eSIM Device Inventory",
+                "columns": [
+                  "Devices[DeviceName]",
+                  "Devices[SerialNumber]",
+                  "Devices[IMEI]",
+                  "Devices[OperatingSystem]",
+                  "Devices[ManagementType]",
+                  "Devices[ComplianceState]",
+                  "Devices[LastSyncDateTime]",
+                  "Devices[UserPrincipalName]"
+                ],
+                "filter": "Devices[CellularTechnology] <> BLANK()"
+              },
+              {
+                "type": "matrix",
+                "title": "Device Status Matrix",
+                "rows": "Devices[OperatingSystem]",
+                "columns": "Devices[ComplianceState]",
+                "values": "COUNT(Devices[DeviceId])"
+              },
+              {
+                "type": "line",
+                "title": "Device Enrollment Trend",
+                "axis": "Devices[EnrolledDateTime]",
+                "values": "COUNT(Devices[DeviceId])"
+              }
+            ]
+          },
+          {
+            "name": "Device Details",
+            "visuals": [
+              {
+                "type": "card",
+                "title": "Selected Device",
+                "measure": "SELECTEDVALUE(Devices[DeviceName])"
+              },
+              {
+                "type": "table",
+                "title": "Device Properties",
+                "columns": [
+                  "DeviceDetails[Property]",
+                  "DeviceDetails[Value]"
+                ]
+              },
+              {
+                "type": "table",
+                "title": "eSIM Profiles",
+                "columns": [
+                  "ESIMProfiles[ProfileName]",
+                  "ESIMProfiles[ICCID]",
+                  "ESIMProfiles[Carrier]",
+                  "ESIMProfiles[Status]",
+                  "ESIMProfiles[ActivatedDate]"
+                ],
+                "filter": "ESIMProfiles[DeviceId] = SELECTEDVALUE(Devices[DeviceId])"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Policy Compliance",
+        "description": "Configuration policy compliance and enforcement",
+        "pages": [
+          {
+            "name": "Compliance Overview",
+            "visuals": [
+              {
+                "type": "gauge",
+                "title": "Overall Compliance Rate",
+                "value": "DIVIDE(CALCULATE(COUNT(Devices[DeviceId]), Devices[ComplianceState] = \"Compliant\"), COUNT(Devices[DeviceId]))",
+                "target": 0.95
+              },
+              {
+                "type": "funnel",
+                "title": "Compliance Funnel",
+                "category": "ComplianceStates[State]",
+                "values": "COUNT(Devices[DeviceId])"
+              },
+              {
+                "type": "waterfall",
+                "title": "Compliance Changes",
+                "category": "ComplianceHistory[Date]",
+                "values": "ComplianceHistory[NetChange]"
+              }
+            ]
+          },
+          {
+            "name": "Policy Details",
+            "visuals": [
+              {
+                "type": "table",
+                "title": "Configuration Policies",
+                "columns": [
+                  "Policies[PolicyName]",
+                  "Policies[PolicyType]",
+                  "Policies[SuccessCount]",
+                  "Policies[ErrorCount]",
+                  "Policies[LastModified]"
+                ]
+              },
+              {
+                "type": "stacked_column",
+                "title": "Policy Status Distribution",
+                "axis": "Policies[PolicyName]",
+                "legend": "PolicyStatus[Status]",
+                "values": "COUNT(PolicyAssignments[AssignmentId])"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Bulk Operations",
+        "description": "Mass deployment and management operations",
+        "pages": [
+          {
+            "name": "Operation Status",
+            "visuals": [
+              {
+                "type": "card",
+                "title": "Active Operations",
+                "measure": "CALCULATE(COUNT(BulkOperations[OperationId]), BulkOperations[Status] IN {\"Running\", \"Pending\"})"
+              },
+              {
+                "type": "card",
+                "title": "Success Rate",
+                "measure": "DIVIDE(SUM(BulkOperations[SuccessCount]), SUM(BulkOperations[TotalCount]))"
+              },
+              {
+                "type": "table",
+                "title": "Recent Operations",
+                "columns": [
+                  "BulkOperations[OperationType]",
+                  "BulkOperations[Status]",
+                  "BulkOperations[TotalCount]",
+                  "BulkOperations[SuccessCount]",
+                  "BulkOperations[FailedCount]",
+                  "BulkOperations[StartTime]",
+                  "BulkOperations[CompletionTime]"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Audit Timeline",
+        "description": "Comprehensive audit trail and activity monitoring",
+        "pages": [
+          {
+            "name": "Activity Timeline",
+            "visuals": [
+              {
+                "type": "line",
+                "title": "Daily Activity Volume",
+                "axis": "AuditLogs[ActivityDate]",
+                "values": "COUNT(AuditLogs[EventId])"
+              },
+              {
+                "type": "table",
+                "title": "Recent Activities",
+                "columns": [
+                  "AuditLogs[ActivityDateTime]",
+                  "AuditLogs[UserPrincipalName]",
+                  "AuditLogs[ActivityType]",
+                  "AuditLogs[ResourceName]",
+                  "AuditLogs[Result]",
+                  "AuditLogs[Details]"
+                ]
+              },
+              {
+                "type": "treemap",
+                "title": "Activity Distribution",
+                "category": "AuditLogs[ActivityType]",
+                "values": "COUNT(AuditLogs[EventId])"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dataModel": {
+      "tables": [
+        {
+          "name": "Devices",
+          "source": "Intune Graph API",
+          "refreshSchedule": "Every 15 minutes",
+          "columns": [
+            "DeviceId",
+            "DeviceName",
+            "SerialNumber",
+            "IMEI",
+            "OperatingSystem",
+            "OSVersion",
+            "ManagementType",
+            "ComplianceState",
+            "LastSyncDateTime",
+            "UserPrincipalName",
+            "UserId",
+            "EnrolledDateTime",
+            "Manufacturer",
+            "Model",
+            "PhoneNumber",
+            "SubscriberCarrier",
+            "CellularTechnology",
+            "ICCID",
+            "UDID"
+          ]
+        },
+        {
+          "name": "ESIMProfiles",
+          "source": "Custom API + Intune",
+          "refreshSchedule": "Every 5 minutes",
+          "columns": [
+            "ProfileId",
+            "DeviceId",
+            "EID",
+            "ICCID",
+            "IMSI",
+            "MSISDN",
+            "Carrier",
+            "ProfileName",
+            "Status",
+            "ActivatedDate",
+            "CreatedDate",
+            "LastSyncDate"
+          ]
+        },
+        {
+          "name": "Policies",
+          "source": "Intune Graph API",
+          "refreshSchedule": "Every 30 minutes",
+          "columns": [
+            "PolicyId",
+            "PolicyName",
+            "PolicyType",
+            "CreatedDateTime",
+            "LastModifiedDateTime",
+            "SuccessCount",
+            "ErrorCount",
+            "ConflictCount",
+            "NotApplicableCount",
+            "PendingCount"
+          ]
+        },
+        {
+          "name": "AuditLogs",
+          "source": "Intune Graph API + Custom",
+          "refreshSchedule": "Every 10 minutes",
+          "columns": [
+            "EventId",
+            "ActivityDateTime",
+            "UserPrincipalName",
+            "ActivityType",
+            "ResourceType",
+            "ResourceName",
+            "Result",
+            "Details",
+            "IPAddress",
+            "UserAgent"
+          ]
+        },
+        {
+          "name": "BulkOperations",
+          "source": "Custom API",
+          "refreshSchedule": "Every 5 minutes",
+          "columns": [
+            "OperationId",
+            "OperationType",
+            "Status",
+            "TotalCount",
+            "SuccessCount",
+            "FailedCount",
+            "StartTime",
+            "CompletionTime",
+            "CreatedBy"
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "from": "ESIMProfiles[DeviceId]",
+          "to": "Devices[DeviceId]",
+          "cardinality": "many-to-one"
+        },
+        {
+          "from": "AuditLogs[ResourceId]",
+          "to": "Devices[DeviceId]",
+          "cardinality": "many-to-one"
+        },
+        {
+          "from": "PolicyAssignments[DeviceId]",
+          "to": "Devices[DeviceId]",
+          "cardinality": "many-to-one"
+        }
+      ]
+    },
+    "security": {
+      "rowLevelSecurity": [
+        {
+          "table": "Devices",
+          "filter": "[TenantId] = USERNAME()",
+          "description": "Isolate devices by tenant"
+        },
+        {
+          "table": "ESIMProfiles",
+          "filter": "[TenantId] = USERNAME()",
+          "description": "Isolate profiles by tenant"
+        },
+        {
+          "table": "AuditLogs",
+          "filter": "[TenantId] = USERNAME()",
+          "description": "Isolate audit logs by tenant"
+        }
+      ]
+    },
+    "themes": {
+      "corporate": {
+        "name": "Nexorasim Corporate",
+        "colors": {
+          "primary": "#0078D4",
+          "secondary": "#106EBE",
+          "accent": "#00BCF2",
+          "background": "#FFFFFF",
+          "foreground": "#323130"
+        }
+      }
+    }
+  }
+}

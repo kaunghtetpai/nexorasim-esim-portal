@@ -1,0 +1,196 @@
+{
+  "id": "00000000-0000-0000-0000-000000000000",
+  "acceptMappedClaims": null,
+  "accessTokenAcceptedVersion": 2,
+  "addIns": [],
+  "allowPublicClient": false,
+  "appId": "21b44b42-f8ed-460e-805d-db1d47df339f",
+  "appRoles": [
+    {
+      "allowedMemberTypes": ["User"],
+      "description": "Super administrators have full access to all portal features and tenant management",
+      "displayName": "Super Admin",
+      "id": "11111111-1111-1111-1111-111111111111",
+      "isEnabled": true,
+      "lang": null,
+      "origin": "Application",
+      "value": "SuperAdmin"
+    },
+    {
+      "allowedMemberTypes": ["User"],
+      "description": "eSIM administrators can manage eSIM profiles, policies, and device assignments",
+      "displayName": "eSIM Admin",
+      "id": "22222222-2222-2222-2222-222222222222",
+      "isEnabled": true,
+      "lang": null,
+      "origin": "Application",
+      "value": "ESIMAdmin"
+    },
+    {
+      "allowedMemberTypes": ["User"],
+      "description": "eSIM operators can perform day-to-day eSIM operations and device management",
+      "displayName": "eSIM Operator",
+      "id": "33333333-3333-3333-3333-333333333333",
+      "isEnabled": true,
+      "lang": null,
+      "origin": "Application",
+      "value": "ESIMOperator"
+    },
+    {
+      "allowedMemberTypes": ["User"],
+      "description": "Viewers have read-only access to devices, profiles, and reports",
+      "displayName": "Viewer",
+      "id": "44444444-4444-4444-4444-444444444444",
+      "isEnabled": true,
+      "lang": null,
+      "origin": "Application",
+      "value": "Viewer"
+    }
+  ],
+  "oauth2AllowUrlPathMatching": false,
+  "createdDateTime": "2025-01-01T00:00:00Z",
+  "groupMembershipClaims": "SecurityGroup",
+  "identifierUris": ["api://esim-portal-nexorasim"],
+  "informationalUrls": {
+    "termsOfService": "https://nexorasim.powersbiportal.com/terms",
+    "support": "https://nexorasim.powersbiportal.com/support",
+    "privacy": "https://nexorasim.powersbiportal.com/privacy",
+    "marketing": "https://nexorasim.com"
+  },
+  "keyCredentials": [],
+  "knownClientApplications": [],
+  "logoUrl": "https://nexorasim.powersbiportal.com/logo.png",
+  "logoutUrl": "https://nexorasim.powersbiportal.com/logout",
+  "name": "Nexorasim eSIM Portal",
+  "oauth2AllowIdTokenImplicitFlow": false,
+  "oauth2AllowImplicitFlow": false,
+  "oauth2Permissions": [
+    {
+      "adminConsentDescription": "Allow the application to access eSIM management on behalf of the signed-in user",
+      "adminConsentDisplayName": "Access eSIM management",
+      "id": "55555555-5555-5555-5555-555555555555",
+      "isEnabled": true,
+      "type": "User",
+      "userConsentDescription": "Allow the application to access eSIM management on your behalf",
+      "userConsentDisplayName": "Access eSIM management",
+      "value": "ESIMManagement.ReadWrite"
+    }
+  ],
+  "oauth2RequirePostResponse": false,
+  "optionalClaims": {
+    "idToken": [
+      {
+        "name": "groups",
+        "source": null,
+        "essential": true,
+        "additionalProperties": []
+      },
+      {
+        "name": "family_name",
+        "source": null,
+        "essential": false,
+        "additionalProperties": []
+      },
+      {
+        "name": "given_name",
+        "source": null,
+        "essential": false,
+        "additionalProperties": []
+      }
+    ],
+    "accessToken": [
+      {
+        "name": "groups",
+        "source": null,
+        "essential": true,
+        "additionalProperties": []
+      }
+    ],
+    "saml2Token": []
+  },
+  "parentalControlSettings": {
+    "countriesBlockedForMinors": [],
+    "legalAgeGroupRule": "Allow"
+  },
+  "passwordCredentials": [],
+  "preAuthorizedApplications": [],
+  "publisherDomain": "nexorasim.onmicrosoft.com",
+  "replyUrlsWithType": [
+    {
+      "url": "https://nexorasim.powersbiportal.com",
+      "type": "Spa"
+    },
+    {
+      "url": "https://nexorasim.powersbiportal.com/auth/callback",
+      "type": "Web"
+    },
+    {
+      "url": "http://localhost:3000",
+      "type": "Spa"
+    }
+  ],
+  "requiredResourceAccess": [
+    {
+      "resourceAppId": "00000003-0000-0000-c000-000000000000",
+      "resourceAccess": [
+        {
+          "id": "e1fe6dd8-ba31-4d61-89e7-88639da4683d",
+          "type": "Scope"
+        },
+        {
+          "id": "06da0dbc-49e2-44d2-8312-53f166ab848a",
+          "type": "Scope"
+        },
+        {
+          "id": "5b567255-7703-4780-807c-7be8301ae99b",
+          "type": "Role"
+        },
+        {
+          "id": "2f51be20-0bb4-4fed-bf7b-db946066c75e",
+          "type": "Role"
+        },
+        {
+          "id": "5ac13192-7ace-4fcf-b828-1a26f28068ee",
+          "type": "Role"
+        },
+        {
+          "id": "62a82d76-70ea-41e2-9197-370581804d09",
+          "type": "Role"
+        },
+        {
+          "id": "7ab1d382-f21e-4acd-a863-ba3e13f7da61",
+          "type": "Role"
+        },
+        {
+          "id": "dc5007c0-2d7d-4c42-879c-2dab87571379",
+          "type": "Role"
+        },
+        {
+          "id": "9e3f62cf-ca93-4989-b6ce-bf83c28f9fe8",
+          "type": "Role"
+        }
+      ]
+    },
+    {
+      "resourceAppId": "00000009-0000-0000-c000-000000000000",
+      "resourceAccess": [
+        {
+          "id": "f6a3db3e-f7e8-4ed2-a414-557c8c9830be",
+          "type": "Role"
+        },
+        {
+          "id": "2f9ee017-59c1-4f2d-9472-66e8848a2ed7",
+          "type": "Role"
+        }
+      ]
+    }
+  ],
+  "samlMetadataUrl": null,
+  "signInUrl": "https://nexorasim.powersbiportal.com/signin",
+  "signInAudience": "AzureADMyOrg",
+  "tags": [
+    "WindowsAzureActiveDirectoryIntegratedApp",
+    "HideApp"
+  ],
+  "tokenEncryptionKeyId": null
+}
